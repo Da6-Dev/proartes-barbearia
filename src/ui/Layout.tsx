@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { photosAreDemo } from "../data/photos.ts";
 import { site } from "../data/site.ts";
-import { PhoneLink, TextLink, WhatsAppButton } from "./links.tsx";
+import { PhoneLink, RouteButton, TextLink } from "./links.tsx";
 
 const home = import.meta.env.BASE_URL;
 
@@ -31,9 +31,7 @@ function Header() {
             ))}
           </ul>
         </nav>
-        <WhatsAppButton placement="topo" compact>
-          WhatsApp
-        </WhatsAppButton>
+        <RouteButton placement="topo" compact />
       </div>
     </header>
   );

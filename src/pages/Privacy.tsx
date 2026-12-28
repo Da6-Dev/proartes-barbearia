@@ -10,8 +10,9 @@ export function Privacy() {
         <h1 className="title-lg">Política de Privacidade</h1>
         <p>Atualizada em 28 de dezembro de 2026.</p>
         <p>
-          Este site apresenta a {site.name} e leva você ao WhatsApp e ao telefone. Ele não tem
-          formulário, não cria conta e não usa cookies nem ferramentas de análise ou publicidade.
+          Este site apresenta a {site.name} e leva você ao mapa, ao WhatsApp e ao telefone. Ele não
+          tem formulário, não cria conta e não usa cookies nem ferramentas de análise ou
+          publicidade.
         </p>
 
         <h2>Quem responde pelos dados</h2>

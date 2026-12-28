@@ -1,13 +1,13 @@
-import { CallButton, WhatsAppButton } from "../ui/links.tsx";
+import { RouteButton, WhatsAppButton } from "../ui/links.tsx";
 import { Seal } from "../ui/Seal.tsx";
 
 const steps = [
-  "Mande uma mensagem ou ligue.",
-  "Combine o dia e a hora.",
+  "Chegue no horário de funcionamento.",
+  "Espere a sua vez.",
   "Sente na cadeira e conte a ideia.",
 ];
 
-export function Booking() {
+export function Visit() {
   return (
     <section className="on-gold overflow-clip py-section">
       <div className="page grid items-center gap-14 lg:grid-cols-[1.3fr_1fr]">
@@ -24,8 +24,8 @@ export function Booking() {
             ))}
           </ol>
           <div className="mt-10 flex flex-wrap gap-3">
-            <WhatsAppButton placement="final" tone="dark" />
-            <CallButton placement="final" />
+            <RouteButton placement="final" tone="dark" />
+            <WhatsAppButton placement="final" />
           </div>
         </div>
         <Seal className="mx-auto w-full max-w-[26rem]" />

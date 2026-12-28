@@ -7,9 +7,9 @@ const hasPrices = site.services.every(({ price }) => price);
 
 const questions: { id: string; question: string; answer: ReactNode }[] = [
   {
-    id: "faq-agendar",
-    question: "Como eu marco um horário?",
-    answer: "Mande uma mensagem no WhatsApp ou ligue e combine o dia e a hora com o barbeiro.",
+    id: "faq-chegada",
+    question: "Precisa marcar horário?",
+    answer: "Não. O atendimento é por ordem de chegada: é só vir no horário de funcionamento.",
   },
   {
     id: "faq-precos",
@@ -30,7 +30,7 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
   {
     id: "faq-crianca",
     question: "Vocês cortam cabelo de criança?",
-    answer: "Sim. É só combinar o horário e trazer o pequeno.",
+    answer: "Sim. É só trazer o pequeno, também por ordem de chegada.",
   },
   {
     id: "faq-acesso",

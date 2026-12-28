@@ -1,5 +1,5 @@
 import { Layout } from "../ui/Layout.tsx";
-import { WhatsAppButton } from "../ui/links.tsx";
+import { RouteButton } from "../ui/links.tsx";
 
 export function NotFound() {
   return (
@@ -10,7 +10,7 @@ export function NotFound() {
           O endereço pode ter mudado. A barbearia continua no mesmo lugar.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-          <WhatsAppButton placement="404" />
+          <RouteButton placement="404" />
           <a href={import.meta.env.BASE_URL} className="text-link">
             Voltar ao início
           </a>

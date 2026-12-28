@@ -49,7 +49,8 @@ export const site: Site = {
   name: "PRÓArtes Barbearia Santos Dumont",
   shortName: "PRÓArtes",
   phone: { display: "(35) 98433-2684", e164: "+5535984332684" },
-  whatsappUrl: "https://wa.me/5535984332684?text=Oi!%20Quero%20marcar%20um%20corte.",
+  whatsappUrl:
+    "https://wa.me/5535984332684?text=Oi!%20Vi%20o%20site%20e%20queria%20tirar%20uma%20d%C3%BAvida.",
   address: {
     street: "Rua Arnaldino de Souza, 103",
     district: "Santos Dumont",

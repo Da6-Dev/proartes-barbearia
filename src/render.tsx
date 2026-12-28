@@ -15,7 +15,7 @@ const pages: Record<PageId, { body: ReactElement; seo: Omit<SeoProps, "siteUrl">
       path: "/",
       title: "PRÓArtes Barbearia Santos Dumont | Barbearia em Itajubá",
       description:
-        "Corte para adulto e criança e desenho no cabelo no bairro Santos Dumont, em Itajubá - MG. Nota 4,8 no Google. Chame no WhatsApp.",
+        "Corte para adulto e criança e desenho no cabelo no bairro Santos Dumont, em Itajubá - MG. Atendimento por ordem de chegada. Nota 4,8 no Google.",
       // A demonstração com fotos ilustrativas não deve aparecer no Google.
       indexable: !photosAreDemo,
     },
@@ -34,7 +34,7 @@ const pages: Record<PageId, { body: ReactElement; seo: Omit<SeoProps, "siteUrl">
     body: <NotFound />,
     seo: {
       title: "Página não encontrada | PRÓArtes Barbearia",
-      description: "Esta página não existe. Volte ao início ou chame no WhatsApp.",
+      description: "Esta página não existe. Volte ao início ou veja como chegar.",
       indexable: false,
     },
   },

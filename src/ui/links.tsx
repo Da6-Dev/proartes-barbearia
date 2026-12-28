@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { site } from "../data/site.ts";
 
@@ -6,45 +6,39 @@ function NewTabHint() {
   return <span className="sr-only"> (abre em nova aba)</span>;
 }
 
-type WhatsAppButtonProps = {
-  placement: string;
-  tone?: "gold" | "dark";
-  compact?: boolean;
-  children?: ReactNode;
-};
+type RouteButtonProps = { placement: string; tone?: "gold" | "dark"; compact?: boolean };
 
-export function WhatsAppButton({
-  placement,
-  tone = "gold",
-  compact,
-  children = "Chamar no WhatsApp",
-}: WhatsAppButtonProps) {
+/** Ação principal: o atendimento é por ordem de chegada, então o cliente precisa chegar lá. */
+export function RouteButton({ placement, tone = "gold", compact }: RouteButtonProps) {
   return (
     <a
       className={`button button-${tone} ${compact ? "button-compact" : ""}`}
+      href={site.mapsUrl}
+      target="_blank"
+      rel="noopener"
+      data-event="rota_click"
+      data-placement={placement}
+    >
+      <MapPin size={compact ? 18 : 22} aria-hidden="true" />
+      Traçar rota
+      <NewTabHint />
+    </a>
+  );
+}
+
+export function WhatsAppButton({ placement }: { placement: string }) {
+  return (
+    <a
+      className="button button-outline"
       href={site.whatsappUrl}
       target="_blank"
       rel="noopener"
       data-event="whatsapp_click"
       data-placement={placement}
     >
-      <MessageCircle size={compact ? 18 : 22} aria-hidden="true" />
-      {children}
+      <MessageCircle size={22} aria-hidden="true" />
+      Chamar no WhatsApp
       <NewTabHint />
-    </a>
-  );
-}
-
-export function CallButton({ placement }: { placement: string }) {
-  return (
-    <a
-      className="button button-outline"
-      href={`tel:${site.phone.e164}`}
-      data-event="ligar_click"
-      data-placement={placement}
-    >
-      <Phone size={20} aria-hidden="true" />
-      Ligar
     </a>
   );
 }

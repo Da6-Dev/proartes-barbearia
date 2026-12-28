@@ -1,5 +1,5 @@
 import { site } from "../data/site.ts";
-import { PhoneLink, TextLink, WhatsAppButton } from "../ui/links.tsx";
+import { PhoneLink, RouteButton, WhatsAppButton } from "../ui/links.tsx";
 import { Photo } from "../ui/Photo.tsx";
 
 export function Location() {
@@ -20,15 +20,11 @@ export function Location() {
               {address.district}, {address.city} - {address.state}, {address.postalCode}
             </span>
           </address>
-          <p className="mt-5 text-lg">
-            <TextLink href={site.mapsUrl} event="rota_click" placement="endereco" external>
-              Traçar rota no Google Maps
-            </TextLink>
-          </p>
-          <div className="mt-6">
+          <div className="mt-7 flex flex-wrap gap-3">
+            <RouteButton placement="endereco" />
             <WhatsAppButton placement="endereco" />
           </div>
-          <div className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-[auto_1fr] sm:gap-12">
+          <div className="mt-10 flex flex-wrap gap-x-12 gap-y-8 border-t border-border pt-8">
             <div>
               <h3 className="label">Telefone e WhatsApp</h3>
               <p className="mt-1 text-lg">
@@ -37,8 +33,9 @@ export function Location() {
             </div>
             <div>
               <h3 className="label">Horários</h3>
+              <p className="mt-2 text-lg">Por ordem de chegada.</p>
               {openingHours.length > 0 ? (
-                <dl className="mt-3 text-lg tabular-nums">
+                <dl className="mt-3 whitespace-nowrap text-lg tabular-nums">
                   {openingHours.map(({ label, opens, closes }) => (
                     <div key={label} className="flex justify-between gap-6">
                       <dt>{label}</dt>
