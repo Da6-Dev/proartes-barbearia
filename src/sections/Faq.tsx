@@ -38,12 +38,6 @@ const questions: { id: string; question: string; answer: ReactNode }[] = [
     answer:
       "Sim. Segundo o perfil da barbearia no Google, a entrada e o estacionamento são acessíveis.",
   },
-  {
-    id: "faq-acolhimento",
-    question: "Todo mundo é bem-vindo?",
-    answer:
-      "Sim. A barbearia se identifica no Google como uma empresa que acolhe a comunidade LGBTQ+.",
-  },
 ];
 
 export function Faq() {
