@@ -1,0 +1,629 @@
+@import "tailwindcss" source("../");
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Sofia Sans Variable";
+  src: url("../assets/fonts/sofia-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sofia Sans Extra Condensed Variable";
+  src: url("../assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Risque";
+  src: url("../assets/fonts/risque-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Só as letras da faixa do emblema. */
+@font-face {
+  font-family: "Sancreek Selo";
+  src: url("../assets/fonts/sancreek-selo.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 106.25%;
+    line-height: 1.55;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(4.25rem + env(safe-area-inset-top));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-wrap: break-word;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: calc(var(--container-page) + 2.5rem);
+    margin-inline: auto;
+    padding-inline: max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .on-gold {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .on-gold :focus-visible {
+    outline-color: var(--color-bg);
+  }
+
+  .on-light {
+    background: var(--color-surface-alt);
+    color: var(--color-bg);
+  }
+
+  .on-light :focus-visible {
+    outline-color: var(--color-bg);
+  }
+
+  /* O piso xadrez do salão. */
+  .checker {
+    height: 3rem;
+    background:
+      conic-gradient(var(--color-ink) 25%, #000 0 50%, var(--color-ink) 0 75%, #000 0) 50% 0 / 3rem
+      3rem;
+  }
+
+  /* Só calcula o layout das seções de baixo quando elas se aproximam da tela. */
+  main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 60rem;
+  }
+
+  /* Títulos na letra decorada, próxima à do logo. */
+  .title-hero,
+  .title-lg,
+  .title-md,
+  .wordmark,
+  .step-number {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .title-hero {
+    font-size: min(21vw, clamp(4.6rem, 2.6rem + 7.4vw, 9rem));
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+  }
+
+  .title-lg {
+    font-size: clamp(2.7rem, 1.9rem + 3.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .title-md {
+    font-size: clamp(2.3rem, 1.9rem + 1.3vw, 3rem);
+    line-height: 1;
+  }
+
+  .wordmark {
+    font-size: min(2rem, 8.4vw);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .label {
+    font-family: var(--font-label);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .step-number {
+    flex: none;
+    width: 1.75rem;
+    font-size: 2.6rem;
+    line-height: 0.8;
+  }
+
+  .prose-page > * {
+    max-width: 65ch;
+  }
+
+  .prose-page > p {
+    margin-top: 1.25rem;
+  }
+
+  .prose-page > h2 {
+    margin-top: 3rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Links e botões */
+  .button {
+    display: inline-flex;
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast),
+      transform var(--duration-fast);
+  }
+
+  .button-gold {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .button-dark {
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .button-outline {
+    border: 2px solid currentColor;
+  }
+
+  .button-compact {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    font-size: 1rem;
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .text-link,
+  .footer-link,
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  .text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  footer .wordmark {
+    line-height: 1.1;
+    white-space: normal;
+  }
+
+  footer .text-link {
+    font-weight: inherit;
+    text-decoration: none;
+  }
+
+  /* Dentro de um texto corrido o link acompanha a linha. */
+  .prose-page .text-link,
+  .faq-item .text-link {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .nav-link {
+    padding-inline: 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .button-gold:hover {
+      background: color-mix(in oklab, var(--color-accent) 80%, white);
+    }
+
+    .button-dark:hover {
+      background: var(--color-border);
+    }
+
+    .button-outline:hover {
+      background: color-mix(in oklab, currentColor 14%, transparent);
+    }
+
+    .text-link:hover {
+      text-decoration-thickness: 4px;
+    }
+
+    footer .text-link:hover,
+    .nav-link:hover,
+    .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 20;
+    top: 0.75rem;
+    left: 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-ink);
+    padding: 0.75rem 1.25rem;
+    color: var(--color-bg);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Abertura */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 38svh;
+    min-height: 12rem;
+    object-fit: cover;
+    object-position: 50% 52%;
+    mask-image: linear-gradient(black 75%, transparent);
+  }
+
+  @media (width < 64rem) and (height < 42rem) {
+    .hero-photo {
+      height: 32svh;
+    }
+  }
+
+  .hero-copy {
+    position: relative;
+    margin-top: -3.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  @media (width >= 64rem) {
+    .hero {
+      min-height: min(calc(100svh - 7.25rem), 58rem);
+      justify-content: center;
+    }
+
+    .hero-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55%;
+      height: 100%;
+      object-position: 50% 58%;
+      mask-image: linear-gradient(to right, transparent, black 22%);
+    }
+
+    .hero-copy {
+      margin-top: 0;
+      padding-block: 2.5rem;
+    }
+  }
+
+  @media (width >= 64rem) and (height < 52rem) {
+    .hero .title-hero {
+      font-size: min(17svh, 9vw);
+    }
+  }
+
+  /* Do degradê ao desenho */
+  .art {
+    display: grid;
+  }
+
+  .art-photo {
+    width: 100%;
+    height: 100%;
+    max-height: 34rem;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .art-copy {
+    padding: 0 1.25rem 5rem;
+  }
+
+  .art-seal {
+    position: relative;
+    width: 12rem;
+    margin-top: -4rem;
+  }
+
+  @media (width >= 64rem) {
+    .art {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .art-photo {
+      max-height: 58rem;
+    }
+
+    .art-copy {
+      padding: 5rem 4rem;
+    }
+
+    .art-seal {
+      width: 20rem;
+      margin: 0 0 0 -10rem;
+    }
+  }
+
+  /* Serviços */
+  .services {
+    display: grid;
+    gap: 3.5rem 2rem;
+    margin-top: 3rem;
+  }
+
+  @media (width >= 48rem) {
+    .services {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Avaliações, sob as luzes */
+  .glow {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .glow-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 45%;
+    mask-image: linear-gradient(transparent, black 18%, black 65%, transparent);
+  }
+
+  .glow-copy {
+    position: relative;
+    margin-top: -2rem;
+  }
+
+  @media (width >= 64rem) {
+    .glow {
+      display: flex;
+      min-height: 52rem;
+      align-items: center;
+    }
+
+    .glow-photo {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 58%;
+      height: 100%;
+      aspect-ratio: auto;
+      mask-image:
+        linear-gradient(transparent, black 18%, black 80%, transparent),
+        linear-gradient(to right, transparent, black 35%);
+      mask-composite: intersect;
+    }
+
+    .glow-copy {
+      margin-top: 0;
+    }
+  }
+
+  /* Parede de fotos */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+    grid-auto-rows: 62vw;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-inline: 0.5rem;
+  }
+
+  .wall-wide {
+    grid-column: span 2;
+  }
+
+  @media (width < 64rem) {
+    .wall li:last-child {
+      grid-column: span 1;
+    }
+  }
+
+  .wall li {
+    min-height: 0;
+    overflow: clip;
+  }
+
+  @media (width >= 64rem) {
+    .wall {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 31vw;
+    }
+
+    .wall li:last-child {
+      grid-column: span 3;
+    }
+  }
+
+  .location-copy {
+    align-self: center;
+    padding: 4rem max(1.25rem, env(safe-area-inset-right));
+  }
+
+  @media (width >= 64rem) {
+    .location-copy {
+      max-width: 42rem;
+      padding: 5rem 4rem;
+    }
+  }
+
+  /* Emblema */
+  .seal {
+    text-anchor: middle;
+  }
+
+  .seal-base {
+    fill: #000;
+  }
+
+  .seal-line {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 5;
+  }
+
+  .seal-ribbon,
+  .seal-grip {
+    fill: var(--color-accent);
+  }
+
+  .seal-tail {
+    fill: color-mix(in oklab, var(--color-accent) 65%, black);
+  }
+
+  .seal-tool,
+  .seal-name {
+    fill: var(--color-ink);
+  }
+
+  .seal-tool,
+  .seal-grip {
+    stroke: #000;
+    stroke-width: 4;
+    paint-order: stroke;
+  }
+
+  .seal-handle {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 8;
+  }
+
+  .seal-pin {
+    fill: #000;
+  }
+
+  .seal-name {
+    font-family: var(--font-display);
+    font-size: 78px;
+    stroke: #000;
+    stroke-width: 14;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .seal-label {
+    fill: #000;
+    font-family: "Sancreek Selo", serif;
+    font-size: 36px;
+    letter-spacing: 0.04em;
+  }
+
+  .seal-razor,
+  .seal-scissors {
+    transform-origin: 200px 318px;
+  }
+
+  .seal-razor {
+    transform: rotate(32deg);
+  }
+
+  .seal-scissors {
+    transform: rotate(-32deg);
+  }
+
+  /* Dúvidas */
+  .faq-item {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-item summary {
+    display: flex;
+    min-height: 4rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    transition: transform var(--duration-fast);
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  /* A navalha e a tesoura se cruzam conforme a página desce. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .seal-razor,
+      .seal-scissors {
+        animation: seal-cross linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+}
+
+@keyframes seal-cross {
+  from {
+    transform: rotate(0deg);
+  }
+}
+
+/* biome-ignore-start lint/complexity/noImportantStyles: precisa vencer qualquer componente */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: fim do bloco */

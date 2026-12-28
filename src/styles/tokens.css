@@ -1,0 +1,24 @@
+/* Gerado por scripts/build-tokens.mjs. Edite design-tokens.json. */
+@theme static {
+  --color-bg: #0E0E0F;
+  --color-surface: #1A1A1B;
+  --color-surface-alt: #F4F1EA;
+  --color-ink: #FAF7F0;
+  --color-muted: #B9B5AD;
+  --color-border: #383735;
+  --color-accent: #F2A33A;
+  --color-accent-ink: #0E0E0F;
+  --color-success: #6FBF8B;
+  --color-danger: #F08A7A;
+  --font-display: "Risque", "Old English Text MT", serif;
+  --font-label: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+  --font-body: "Sofia Sans Variable", system-ui, sans-serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --spacing-section: clamp(80px, 9vw, 144px);
+  --container-page: 1320px;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-slow: 900ms;
+}

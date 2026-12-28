@@ -1,0 +1,13 @@
+{
+  "name": "PRÓArtes Barbearia Santos Dumont",
+  "short_name": "PRÓArtes",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "browser",
+  "theme_color": "#0E0E0F",
+  "background_color": "#0E0E0F",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

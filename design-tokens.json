@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0.0",
+  "themeName": "Preto e laranja",
+  "mode": "dark",
+  "colors": {
+    "bg": "#0E0E0F",
+    "surface": "#1A1A1B",
+    "surfaceAlt": "#F4F1EA",
+    "ink": "#FAF7F0",
+    "muted": "#B9B5AD",
+    "border": "#383735",
+    "accent": "#F2A33A",
+    "accentInk": "#0E0E0F",
+    "success": "#6FBF8B",
+    "danger": "#F08A7A"
+  },
+  "typography": {
+    "displayFont": "Risque",
+    "bodyFont": "Sofia Sans Variable",
+    "baseSizePx": 17,
+    "scaleRatio": 1.5
+  },
+  "radii": {
+    "sm": "0px",
+    "md": "0px",
+    "lg": "0px",
+    "pill": "9999px"
+  },
+  "spacing": {
+    "sectionYDesktop": "144px",
+    "sectionYMobile": "80px",
+    "containerMaxWidth": "1320px"
+  },
+  "motion": {
+    "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "fastMs": 150,
+    "normalMs": 300,
+    "slowMs": 900,
+    "respectReducedMotion": true
+  }
+}
